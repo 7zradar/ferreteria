@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Ferretería{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-8 mt-8">
+
+    <!-- HERO / PORTADA -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-2xl shadow-lg p-10 mb-14">
+        <h1 class="text-5xl font-extrabold text-center drop-shadow-lg">
+            Bienvenido a Ferretería Online
+        </h1>
+        <p class="text-center mt-4 text-xl opacity-90">
+            Las mejores herramientas, materiales y ofertas para tus proyectos.
+        </p>
+    </div>
+
+    <!-- NOVEDADES -->
+    <h2 class="text-3xl font-extrabold text-center text-blue-700 mb-10 
+               border-b pb-2 border-blue-300 w-fit mx-auto">
+        🆕 Novedades
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        {% for producto in latest_products %}
+        {% include 'main/_product_card.html' %}
+        {% endfor %}
+    </div>
+
+    <!-- POPULARES -->
+    <h2 class="text-3xl font-extrabold text-center text-blue-800 mb-10 
+               border-b pb-2 border-blue-400 w-fit mx-auto">
+        ⭐ Más Populares
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        {% for producto in popular_products %}
+        {% include 'main/_product_card.html' %}
+        {% endfor %}
+    </div>
+
+    <!-- OFERTAS -->
+    <h2 class="text-3xl font-extrabold text-center text-blue-900 mb-10 
+               border-b pb-2 border-blue-500 w-fit mx-auto">
+        🔥 En Oferta
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        {% for producto in on_sale_products %}
+        {% include 'main/_product_card.html' %}
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

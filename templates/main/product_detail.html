@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Ferretería{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-8 mt-8 bg-white rounded-xl shadow-2xl border border-gray-200">
+    <div class="flex flex-col md:flex-row gap-8">
+        <div class="md:w-1/3 flex-shrink-0">
+            <img src="{{ producto.imagen_url or url_for('static', filename='images/default_product.png') }}"
+                alt="{{ producto.nombre }}"
+                class="w-full h-auto rounded-lg shadow-lg object-contain bg-gray-50 border border-gray-200"
+                style="max-height: 400px;">
+        </div>
+        <div class="md:w-2/3">
+            <h1 class="text-4xl font-extrabold text-blue-900 mb-4">{{ producto.nombre }}</h1>
+            <p class="text-xl text-gray-700 mb-2"><strong>Marca:</strong> {{ producto.marca }}</p>
+            <p class="text-lg text-gray-700 mb-2"><strong>Modelo:</strong> {{ producto.modelo }}</p>
+            <p class="text-lg text-gray-700 mb-2"><strong>Fecha Ingreso:</strong> {{
+                producto.fecha_ingreso.strftime('%d/%m/%Y') if producto.fecha_ingreso else 'N/A' }}</p>
+            <p class="text-lg text-gray-700 mb-4"><strong>Categoría:</strong> {{ producto.categoria_nombre }}</p>
+
+            <p class="text-3xl font-bold text-blue-700 mb-4">S/. {{ "%.2f"|format(producto.precio) }}</p>
+
+            {% if producto.en_oferta %}
+            <span
+                class="inline-block bg-red-500 text-white text-md font-semibold px-3 py-1 rounded-full uppercase mb-4">En
+                Oferta</span>
+            {% endif %}
+
+            <p class="text-gray-900 text-base leading-relaxed mb-6">{{ producto.descripcion }}</p>
+
+            <p class="text-lg font-semibold text-gray-700 mb-6">Stock disponible: <span class="text-green-700">{{
+                    producto.stock }}</span></p>
+
+            <div class="flex space-x-4">
+                <form action="{{ url_for('main.add_to_cart', producto_id=producto.id) }}" method="POST">
+                    <input type="hidden" name="cantidad" value="1">
+                    <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md"
+                        {% if producto.stock <=0 %}disabled{% endif %}>
+                        Añadir al Carrito
+                    </button>
+                </form>
+                <a href="{{ url_for('main.explore_products') }}"
+                    class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md">
+                    Volver a Explorar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
